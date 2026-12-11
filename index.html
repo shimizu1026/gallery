@@ -199,11 +199,7 @@
             <div class="add-form" id="add-form">
               <div class="preview-area" id="preview-area">
                 <div class="preview-choice">
-                  <button
-                    type="button"
-                    class="preview-choice-btn"
-                    onclick="startCapture()"
-                  >
+                  <div class="preview-paste-hint">
                     <svg
                       width="28"
                       height="28"
@@ -212,15 +208,16 @@
                       stroke="currentColor"
                       stroke-width="1.5"
                     >
-                      <rect x="2" y="3" width="20" height="14" rx="2" />
-                      <path d="M8 21h8M12 17v4" />
+                      <rect x="8" y="2" width="8" height="4" rx="1" />
+                      <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
                     </svg>
-                    <span>画面キャプチャ</span>
-                  </button>
+                    <span>スクリーンショットを撮って <kbd>Ctrl</kbd> + <kbd>V</kbd> で貼り付け</span>
+                    <small>Windows: Win + Shift + S ／ Mac: Cmd + Shift + Ctrl + 4</small>
+                  </div>
                   <div class="preview-choice-divider"></div>
                   <button
                     type="button"
-                    class="preview-choice-btn"
+                    class="preview-choice-btn preview-choice-btn-sub"
                     onclick="openImageFilePicker()"
                   >
                     <svg
@@ -235,7 +232,7 @@
                       <polyline points="17 8 12 3 7 8" />
                       <line x1="12" y1="3" x2="12" y2="15" />
                     </svg>
-                    <span>画像アップロード</span>
+                    <span>ファイルから選ぶ</span>
                   </button>
                 </div>
               </div>

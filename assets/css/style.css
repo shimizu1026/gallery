@@ -871,6 +871,35 @@
       color: var(--primary);
     }
 
+    .preview-paste-hint {
+      flex: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.625rem;
+      padding: 0 1rem;
+      text-align: center;
+      color: var(--gray);
+      font-size: 0.9375rem;
+      font-weight: 500;
+    }
+    .preview-paste-hint small {
+      font-size: 0.75rem;
+      font-weight: 400;
+      opacity: 0.8;
+    }
+    .preview-paste-hint kbd {
+      display: inline-block;
+      padding: 0.1rem 0.45rem;
+      border: 1px solid var(--border);
+      border-radius: 0.25rem;
+      background: var(--white);
+      font-family: var(--font);
+      font-size: 0.8125rem;
+    }
+    .preview-choice-btn-sub { flex: 1; }
+
     .preview-choice-divider {
       width: 1px;
       background: var(--border);

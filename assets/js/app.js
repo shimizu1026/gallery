@@ -1158,14 +1158,15 @@ function openImageFilePicker() {
 
 function previewChoiceHTML() {
   return `<div class="preview-choice">
-    <button type="button" class="preview-choice-btn" onclick="startCapture()">
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-      <span>画面キャプチャ</span>
-    </button>
+    <div class="preview-paste-hint">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+      <span>スクリーンショットを撮って <kbd>Ctrl</kbd> + <kbd>V</kbd> で貼り付け</span>
+      <small>Windows: Win + Shift + S ／ Mac: Cmd + Shift + Ctrl + 4</small>
+    </div>
     <div class="preview-choice-divider"></div>
-    <button type="button" class="preview-choice-btn" onclick="openImageFilePicker()">
+    <button type="button" class="preview-choice-btn preview-choice-btn-sub" onclick="openImageFilePicker()">
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-      <span>画像アップロード</span>
+      <span>ファイルから選ぶ</span>
     </button>
   </div>`;
 }
@@ -1484,6 +1485,30 @@ function handleImageFileSelect(input) {
   reader.readAsDataURL(file);
   input.value = '';
 }
+
+/* ── Clipboard Paste（Ctrl+V で画像追加） ── */
+function handleImagePaste(e) {
+  const activeView = document.querySelector('.view.active')?.id;
+  if (activeView !== 'view-add' && activeView !== 'view-edit') return;
+
+  const files = Array.from(e.clipboardData?.items || [])
+    .filter(it => it.kind === 'file' && it.type.startsWith('image/'))
+    .map(it => it.getAsFile())
+    .filter(Boolean);
+  if (!files.length) return; // 画像がなければ通常の文字貼り付けのまま
+
+  e.preventDefault();
+  previewContext = activeView === 'view-edit' ? 'edit' : 'add';
+
+  const reader = new FileReader();
+  reader.onload = async ev => {
+    const webpDataUrl = await convertToWebP(ev.target.result);
+    setPreview(webpDataUrl);
+    toast('画像を貼り付けました');
+  };
+  reader.readAsDataURL(files[0]);
+}
+document.addEventListener('paste', handleImagePaste);
 
 /* ── Screen Capture ── */
 async function startCapture() {
